@@ -1,0 +1,24 @@
+Padding - extra unused memory bytes inserted by the compiler between data members (or at the end of a class/struct) 
+to satisfy memory alignment requirements and improve CPU access efficiency.
+
+Why Padding ?
+CPUs access memory faster when data is stored at addresses aligned to certain boundaries.
+
+For example:
+int   → usually aligned to 4 bytes
+double → usually aligned to 8 bytes
+
+If data is misaligned, the CPU may need extra memory operations.
+So the compiler inserts padding bytes automatically.
+
+
+Think about a database table with 100 million customer records. 
+Without alignment: 
+    Customer IDs could start at random locations. The CPU would need extra work every time it reads an ID. 
+
+With padding: 
+    Every customerId starts on a clean 4-byte boundary. 
+
+Benefits:   - Faster searches 
+            - Faster calculations 
+            - Better cache performance
